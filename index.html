@@ -707,8 +707,8 @@ function step(dt){
   if(dir){let a=(p.ground?2600:1800)*dt;if(p.vx*dir<0)a*=1.8;p.vx+=dir*a;if(Math.abs(p.vx)>260)p.vx=Math.sign(p.vx)*260;p.face=dir}
   else{const f=(p.ground?2800:500)*dt;p.vx=Math.abs(p.vx)<=f?0:p.vx-Math.sign(p.vx)*f}
   p.coy=p.ground?.1:p.coy-dt;jumpBuf-=dt;
-  if(jumpBuf>0&&p.coy>0){p.vy=-870;p.ground=false;p.coy=0;jumpBuf=0;p.ride=null;sfx('jump');dust(p.x+p.w/2,p.y+p.h,5)}
-  p.vy=Math.min(p.vy+(p.vy<0&&!held.J?G*2.3:G)*dt,950);
+  if(jumpBuf>0&&p.coy>0){p.vy=-910;p.ground=false;p.coy=0;jumpBuf=0;p.ride=null;sfx('jump');dust(p.x+p.w/2,p.y+p.h,5)}
+  p.vy=Math.min(p.vy+(p.vy<0&&!held.J?G*1.5:G)*dt,950);
   moveX(p,p.vx*dt);
   if(p.x<0){p.x=0;p.vx=0}
   const mxx=lv.cols*T-p.w;if(p.x>mxx){p.x=mxx;p.vx=0}
