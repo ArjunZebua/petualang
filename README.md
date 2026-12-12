@@ -22,6 +22,7 @@ Di HP dan tablet, tombol sentuh muncul di bawah layar game. Ketuk kartu map untu
 
 - **12 map di 5 dunia:** padang bunga, gua kristal, pulau awan, lembah salju, dan gurun senja, makin ke belakang makin sulit
 - **Layar pilih map:** semua map bisa langsung dipilih, map yang sudah tamat diberi tanda centang
+- **Tingkat kesulitan:** Mudah (5 nyawa, 4 hati, musuh sedikit dan lambat), Normal, dan Susah (2 nyawa, 2 hati, musuh cepat, tanpa lentera). Ganti dengan Tab atau ketuk pilihannya di layar pilih map
 - **Tampilan 3D:** blok dan tanah bertepi tiga dimensi, bayangan, dan latar berlapis
 - **Musuh:** slime dan lebah bisa diinjak; landak berduri hanya bisa dikalahkan dengan bola api
 - **Peti bintang:** sundul dari bawah untuk kristal, hati, atau biji matahari
