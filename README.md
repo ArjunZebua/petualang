@@ -4,6 +4,11 @@ Platformer HTML5 dengan 30 map di 7 dunia yang langsung bisa dimainkan di browse
 
 **Main sekarang:** https://latifah-games.vercel.app/ (cadangan: https://arjunzebua.github.io/petualang/)
 
+## Unduh dan pasang
+
+- **Pasang sebagai aplikasi:** buka situsnya, gulir ke bagian **Unduh game**, lalu tekan **Pasang aplikasi**. Di iPhone: buka di Safari, ketuk Bagikan, lalu pilih *Tambah ke Layar Utama*. Setelah dipasang, game bisa dimainkan tanpa internet.
+- **Unduh file game:** tombol **Unduh file game** menyimpan satu file HTML yang bisa dibuka langsung di browser kapan saja.
+
 ## Kontrol
 
 | Tombol | Aksi |
