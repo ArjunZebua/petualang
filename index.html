@@ -45,6 +45,15 @@ header>p{margin:0;max-width:52ch;font-size:17px}
 #fsx svg{width:20px;height:20px;fill:currentColor}
 .case:fullscreen #fsx,.case.full #fsx{display:inline-flex}
 body.lock{overflow:hidden}
+.diff{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:16px 4px 2px;color:var(--cream)}
+.diff>span{font:400 20px/1 'Lilita One',Nunito,system-ui,sans-serif;margin-right:4px}
+.diff button{min-width:92px;font-size:17px}
+.diff button[aria-pressed=true]{background:#ffd23f;color:#1a1423;box-shadow:0 4px 0 #c9a21d}
+.diff button[data-d="0"][aria-pressed=true]{background:#7ad66a;box-shadow:0 4px 0 #3f9a36}
+.diff button[data-d="2"][aria-pressed=true]{background:#ff6b6b;box-shadow:0 4px 0 #c43c3c}
+.diff small{flex-basis:100%;text-align:center;font-size:14px;opacity:.85}
+@media(max-width:480px){.diff>span{flex-basis:100%;text-align:center;margin:0}.diff button{min-width:0;flex:1}}
+.case:fullscreen .diff,.case.full .diff{display:none}
 .bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;color:var(--cream);padding:14px 4px 2px}
 .keys{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
 kbd{display:inline-block;min-width:30px;padding:3px 8px;margin-right:4px;border-radius:7px;background:var(--cream);color:#0f4c5c;font:800 14px/1.2 Nunito,system-ui,sans-serif;text-align:center;box-shadow:0 3px 0 #b9ad8f}
@@ -104,6 +113,13 @@ footer a{color:#ffd23f;font-weight:800;text-underline-offset:3px}
   <div class="case">
     <button id="fsx" type="button" title="Keluar layar penuh"><svg aria-hidden="true"><use href="#i-exit"/></svg><span>Keluar layar penuh</span></button>
     <div class="screen"><canvas id="game" tabindex="0" aria-label="Layar game Petualangan Latifah"></canvas></div>
+    <div class="diff" role="group" aria-label="Tingkat kesulitan">
+      <span>Tingkat</span>
+      <button type="button" data-d="0">Mudah</button>
+      <button type="button" data-d="1">Normal</button>
+      <button type="button" data-d="2">Susah</button>
+      <small id="dinfo"></small>
+    </div>
     <div class="pad" id="pad">
       <div>
         <button data-k="L" aria-label="Jalan ke kiri"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 4 6 12l9 8z" fill="currentColor"/></svg></button>
@@ -318,7 +334,7 @@ let st='title',sel=0,done=new Set(),stT=0,stT0=1,lvl=0,score=0,gems=0,lives=3,hp
 let lv=null,p=null,enemies=[],items=[],gemsArr=[],plats=[],shots=[],parts=[],texts=[],bumps=new Map(),cps=[],goal=null,camX=0;
 const held={L:false,R:false,J:false,F:false};let jumpBuf=0,fireQ=false,fireCd=0;
 try{best=+localStorage.getItem('pipo-best')||0;diff=Math.max(0,Math.min(2,+(localStorage.getItem('pipo-diff')??1)));done=new Set(JSON.parse(localStorage.getItem('pipo-done')||'[]'))}catch(e){}
-function setDiff(d){diff=(d+3)%3;try{localStorage.setItem('pipo-diff',diff)}catch(e){}sfx('gem')}
+function setDiff(d){diff=(d+3)%3;try{localStorage.setItem('pipo-diff',diff)}catch(e){}sfx('gem');if(typeof syncDiff==='function')syncDiff()}
 function saveDone(){try{localStorage.setItem('pipo-done',JSON.stringify([...done]))}catch(e){}}
 function tile(x,y){if(y<0||y>=ROWS)return'.';if(x<0||x>=lv.cols)return'S';return lv.g[y][x]}
 const solid=(x,y)=>SOLID.has(tile(x,y));
@@ -904,8 +920,8 @@ function keyRow(list,y){
   list.forEach(([k,l],i)=>{rr(ctx,x,y-13,kw[i],34,9);fl(ctx,'#b9ad8f');rr(ctx,x,y-17,kw[i],34,9);fl(ctx,'#fdf3d8');txt(k,x+kw[i]/2,y+1,20,'#0f4c5c');txt(l,x+kw[i]+10,y+1,20,'#fdf3d8','left');x+=kw[i]+10+lw[i]+28});
 }
 const isTouch=()=>document.body.classList.contains('touch');
-function selLayout(){const gap=W<900?12:16,cw=Math.min(212,(W-48-gap*3)/4),ih=cw*.5,ch=ih+28,gh=ch*3+gap*2;return{gap,cw,ih,ch,gh,x0:(W-(cw*4+gap*3))/2,y0:Math.max(98,(H-gh)/2+40)}}
-function diffRects(){const w=118,g=10,x0=W/2-(w*3+g*2)/2;return DIFF.map((d,i)=>({x:x0+i*(w+g),y:58,w,h:32}))}
+function selLayout(){const gap=W<900?10:14,cw=Math.min(200,(W-40-gap*3)/4),ih=cw*.5,ch=ih+28,gh=ch*3+gap*2;return{gap,cw,ih,ch,gh,x0:(W-(cw*4+gap*3))/2,y0:Math.max(110,(H-gh)/2+46)}}
+function diffRects(){const w=150,g=12,x0=W/2-(w*3+g*2)/2;return DIFF.map((d,i)=>({x:x0+i*(w+g),y:54,w,h:42}))}
 function hitDiff(q){const r=diffRects();for(let i=0;i<3;i++){const a=r[i];if(q.x>=a.x&&q.x<=a.x+a.w&&q.y>=a.y&&q.y<=a.y+a.h)return i}return -1}
 function cardRect(L,i){return{x:L.x0+(i%4)*(L.cw+L.gap),y:L.y0+Math.floor(i/4)*(L.ch+L.gap),w:L.cw,h:L.ch}}
 function hitCard(q){const L=selLayout();for(let i=0;i<LEVELS.length;i++){const r=cardRect(L,i);if(q.x>=r.x&&q.x<=r.x+r.w&&q.y>=r.y&&q.y<=r.y+r.h)return i}return -1}
@@ -924,8 +940,8 @@ function overlay(){
     if(best){ctx.font=F(22);const t='Rekor '+best,w=ctx.measureText(t).width+36;rr(ctx,W-20-w,20,w,42,21);fl(ctx,'rgba(12,28,36,.62)');txt(t,W-20-w/2,42,22,'#ffd23f')}
   }else if(st==='select'){
     const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(6,24,32,.82)');g.addColorStop(1,'rgba(6,24,32,.62)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-    big('Pilih Map',30,34,'#ffd23f');
-    diffRects().forEach((r,i)=>{const on=i===diff;rr(ctx,r.x,r.y+3,r.w,r.h,16);fl(ctx,'rgba(0,0,0,.35)');rr(ctx,r.x,r.y,r.w,r.h,16);fl(ctx,on?DIFF[i].col:'rgba(255,255,255,.1)');if(!on){ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=1.5;ctx.stroke()}txt(DIFF[i].n,r.x+r.w/2,r.y+r.h/2+1,19,on?'#1a1423':'rgba(253,243,216,.85)')});
+    big('Pilih Map',28,32,'#ffd23f');
+    diffRects().forEach((r,i)=>{const on=i===diff;rr(ctx,r.x,r.y+3,r.w,r.h,16);fl(ctx,'rgba(0,0,0,.35)');rr(ctx,r.x,r.y,r.w,r.h,16);fl(ctx,on?DIFF[i].col:'rgba(255,255,255,.1)');if(!on){ctx.strokeStyle='rgba(255,255,255,.22)';ctx.lineWidth=1.5;ctx.stroke()}txt(DIFF[i].n,r.x+r.w/2,r.y+r.h/2+1,25,on?'#1a1423':'rgba(253,243,216,.85)')});
     {const L0=selLayout(),by=L0.y0+L0.gh+6*1.06;if(by<H-14)txt((tch?'Ketuk map untuk main':'← → ↑ ↓ pilih map  ·  Tab ganti kesulitan  ·  Enter main')+'   ·   '+DF().n+': '+DF().info,W/2,Math.min(H-14,by+(H-by)/2),15,'rgba(253,243,216,.78)')}
     const L=selLayout();
     LEVELS.forEach((m,i)=>{
@@ -1031,7 +1047,8 @@ const isFull=()=>!!document.fullscreenElement||caseEl.classList.contains('full')
 function setFake(on){caseEl.classList.toggle('full',on);document.body.classList.toggle('lock',on);syncUi()}
 function exitFull(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else setFake(false)}
 function setBtn(b,icon,label){b.querySelector('use').setAttribute('href','#'+icon);b.querySelector('span').textContent=label}
-function syncUi(){
+function syncDiff(){for(const b of document.querySelectorAll('.diff button'))b.setAttribute('aria-pressed',String(+b.dataset.d===diff));const di=document.getElementById('dinfo');if(di)di.textContent=DF().n+': '+DF().info+'.'}
+function syncUi(){syncDiff();
   setBtn(pauseBtn,st==='pause'?'i-play':'i-pause',st==='pause'?'Lanjut':'Jeda');
   setBtn(muteBtn,muted?'i-mute':'i-sound',muted?'Suara mati':'Suara nyala');
   const on=isFull();setBtn(fsBtn,on?'i-exit':'i-full',on?'Keluar layar penuh':'Layar penuh');
@@ -1083,6 +1100,7 @@ for(const b of document.querySelectorAll('.pad button')){
   b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up);
   b.addEventListener('contextmenu',e=>e.preventDefault());
 }
+for(const b of document.querySelectorAll('.diff button'))b.addEventListener('click',e=>{audioInit();const d=+b.dataset.d;e.currentTarget.blur();if(d===diff)return;setDiff(d);if(['play','pause','intro','dying','clear'].includes(st)){startMap(lvl);pop(p.x+p.w/2,p.y-30,'Tingkat '+DF().n,DF().col)}});
 pauseBtn.addEventListener('click',e=>{togglePause();e.currentTarget.blur()});
 muteBtn.addEventListener('click',e=>{audioInit();toggleMute();e.currentTarget.blur()});
 $('#restart').addEventListener('click',e=>{audioInit();if(['title','select','over','win'].includes(st))openSelect();else startMap(lvl);e.currentTarget.blur()});
