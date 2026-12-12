@@ -5,3 +5,4 @@ android/latifah-release.jks
 android/keystore.properties
 *.jks
 android/
+*.idsig
