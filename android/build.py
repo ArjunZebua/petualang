@@ -8,8 +8,8 @@ pembaruan APK harus ditandatangani dengan kunci yang sama.
 """
 import os, shutil, subprocess, zipfile, secrets, pathlib, glob
 
-VERSION_CODE = '2'
-VERSION_NAME = '1.1'
+VERSION_CODE = '3'
+VERSION_NAME = '1.2'
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PROJ = ROOT.parent

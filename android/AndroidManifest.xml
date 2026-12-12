@@ -6,7 +6,7 @@
         android:label="Petualangan Latifah"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher"
-        android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
+        android:theme="@style/LatifahTheme"
         android:hardwareAccelerated="true"
         android:allowBackup="true"
         android:enableOnBackInvokedCallback="true">
