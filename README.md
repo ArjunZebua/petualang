@@ -1,8 +1,8 @@
 # Petualangan Latifah
 
-Platformer HTML5 tiga dunia yang langsung bisa dimainkan di browser. Bantu Latifah melompat, menginjak musuh, mengumpulkan permata, dan masuk ke gerbang matahari di ujung tiap level.
+Platformer HTML5 dengan 12 map yang langsung bisa dimainkan di browser, di HP maupun laptop. Bantu Latifah, gadis berjilbab, melompat, menginjak musuh, mengumpulkan kristal biru, dan masuk ke gerbang matahari di ujung tiap map.
 
-**Main sekarang:** https://arjunzebua.github.io/petualangan-pipo/
+**Main sekarang:** https://arjunzebua.github.io/petualang/
 
 ## Kontrol
 
@@ -11,18 +11,22 @@ Platformer HTML5 tiga dunia yang langsung bisa dimainkan di browser. Bantu Latif
 | ← → atau A D | Jalan |
 | Spasi, ↑ atau W | Lompat (tahan untuk lompat lebih tinggi) |
 | X | Lempar bola api (setelah dapat biji matahari) |
+| Enter | Mulai, pilih map |
+| ← → ↑ ↓ (di layar pilih map) | Pindah map |
 | P atau Esc | Jeda |
 | M | Suara nyala/mati |
 
-Di HP dan tablet, tombol sentuh muncul di bawah layar game.
+Di HP dan tablet, tombol sentuh muncul di bawah layar game. Ketuk kartu map untuk langsung main. Tombol **Layar penuh** membuat game memenuhi layar dan menyesuaikan ukurannya, termasuk di iPhone.
 
 ## Isi game
 
-- **3 dunia:** Padang Bunga, Gua Kristal, dan Pulau Awan
+- **12 map di 5 dunia:** padang bunga, gua kristal, pulau awan, lembah salju, dan gurun senja, makin ke belakang makin sulit
+- **Layar pilih map:** semua map bisa langsung dipilih, map yang sudah tamat diberi tanda centang
+- **Tampilan 3D:** blok dan tanah bertepi tiga dimensi, bayangan, dan latar berlapis
 - **Musuh:** slime dan lebah bisa diinjak; landak berduri hanya bisa dikalahkan dengan bola api
-- **Peti bintang:** sundul dari bawah untuk permata, hati, atau biji matahari
+- **Peti bintang:** sundul dari bawah untuk kristal, hati, atau biji matahari
 - **Lentera** sebagai titik simpan, papan bergerak, duri, dan bata yang bisa dihancurkan
-- 3 hati per nyawa, 3 nyawa, nyawa tambahan setiap 100 permata, dan rekor skor tersimpan di browser
+- 3 hati per nyawa, 3 nyawa, nyawa tambahan setiap 100 kristal, dan rekor skor tersimpan di browser
 
 ## Menjalankan sendiri
 
