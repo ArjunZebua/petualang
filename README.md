@@ -1,6 +1,6 @@
-# Petualangan Pipo
+# Petualangan Latifah
 
-Platformer HTML5 tiga dunia yang langsung bisa dimainkan di browser. Bantu Pipo si rubah melompat, menginjak musuh, mengumpulkan permata, dan masuk ke gerbang matahari di ujung tiap level.
+Platformer HTML5 tiga dunia yang langsung bisa dimainkan di browser. Bantu Latifah melompat, menginjak musuh, mengumpulkan permata, dan masuk ke gerbang matahari di ujung tiap level.
 
 **Main sekarang:** https://arjunzebua.github.io/petualangan-pipo/
 

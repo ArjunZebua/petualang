@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Petualangan Pipo</title>
-<meta name="claude:search" content="Game platformer 2D yang langsung bisa dimainkan di browser. Pemain mengendalikan Pipo, rubah kecil berselendang kuning: lari, lompat, injak slime dan lebah, sundul peti bintang, kumpulkan permata, lalu masuki gerbang matahari di ujung tiap level. Ada tiga dunia warna-warni (padang bunga, gua kristal, pulau awan) di dalam bingkai konsol, dengan kontrol keyboard dan tombol sentuh. Mirip game platformer klasik ala Mario.">
-<meta name="description" content="Platformer HTML5 tiga dunia: bantu Pipo si rubah melompat, mengumpulkan permata, dan mencapai gerbang matahari.">
-<meta property="og:title" content="Petualangan Pipo">
+<title>Petualangan Latifah</title>
+<meta name="claude:search" content="Game platformer 2D yang langsung bisa dimainkan di browser. Pemain mengendalikan Latifah, gadis berjilbab merah muda: lari, lompat, injak slime dan lebah, sundul peti bintang, kumpulkan permata, lalu masuki gerbang matahari di ujung tiap level. Ada tiga dunia warna-warni (padang bunga, gua kristal, pulau awan) di dalam bingkai konsol, dengan kontrol keyboard dan tombol sentuh. Mirip game platformer klasik ala Mario.">
+<meta name="description" content="Platformer HTML5 tiga dunia: bantu Latifah melompat, mengumpulkan permata, dan mencapai gerbang matahari.">
+<meta property="og:title" content="Petualangan Latifah">
 <meta property="og:description" content="Platformer HTML5 tiga dunia yang langsung bisa dimainkan di browser.">
 <meta name="theme-color" content="#0f4c5c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f4c5c'/%3E%3Cpath d='M12 32 15 9 29 22ZM52 32 49 9 35 22Z' fill='%23f07a2a'/%3E%3Cellipse cx='32' cy='38' rx='20' ry='17' fill='%23f07a2a'/%3E%3Cpath d='M32 55c-8 0-13-4-13-9 5 2 8 1 13-3 5 4 8 5 13 3 0 5-5 9-13 9Z' fill='%23fff1d6'/%3E%3Ccircle cx='24' cy='35' r='3.2' fill='%231a1423'/%3E%3Ccircle cx='40' cy='35' r='3.2' fill='%231a1423'/%3E%3Cellipse cx='32' cy='44' rx='3.4' ry='2.4' fill='%232a1a14'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f4c5c'/%3E%3Cpath d='M10 60c0-14 8-21 22-21s22 7 22 21z' fill='%23e8467c'/%3E%3Ccircle cx='32' cy='28' r='20' fill='%23e8467c'/%3E%3Cpath d='M14 22a19 19 0 0 1 12-12' stroke='%23ff9cbd' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Cellipse cx='32' cy='31' rx='12.5' ry='14' fill='%23b8325f'/%3E%3Cellipse cx='32' cy='31.5' rx='11' ry='12.5' fill='%23f6cfa8'/%3E%3Cellipse cx='27.5' cy='30' rx='1.8' ry='2.6' fill='%231a1423'/%3E%3Cellipse cx='36.5' cy='30' rx='1.8' ry='2.6' fill='%231a1423'/%3E%3Cellipse cx='24.8' cy='35' rx='2.2' ry='1.4' fill='%23ff7f9a' opacity='.6'/%3E%3Cellipse cx='39.2' cy='35' rx='2.2' ry='1.4' fill='%23ff7f9a' opacity='.6'/%3E%3Cpath d='M28.5 36.5q3.5 3 7 0' stroke='%23a0452e' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
@@ -32,9 +32,15 @@ header>p{margin:0;max-width:52ch;font-size:17px}
 .screen{border-radius:14px;overflow:hidden;background:#0b1822;aspect-ratio:16/9;box-shadow:0 0 0 4px #08303b}
 .screen:focus-within{box-shadow:0 0 0 4px var(--acc)}
 #game{display:block;width:100%;height:100%;touch-action:none;outline:none;cursor:pointer}
-.case:fullscreen{display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:0;box-shadow:none;padding:12px;background:#0f4c5c}
-.case:fullscreen>*{width:min(100%,calc((100vh - 96px)*16/9))}
-.touch .case:fullscreen>*{width:min(100%,calc((100vh - 190px)*16/9))}
+.case{position:relative}
+.case:fullscreen{display:flex;align-items:center;justify-content:center;padding:0;border-radius:0;box-shadow:none;background:#000}
+.case:fullscreen .screen{flex:none;width:min(100vw,calc(100vh * 16 / 9));height:auto;border-radius:0;box-shadow:none}
+.case:fullscreen .bar{display:none}
+.case:fullscreen .pad{position:absolute;left:0;right:0;bottom:max(14px,env(safe-area-inset-bottom));padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));pointer-events:none}
+.case:fullscreen .pad button{pointer-events:auto;opacity:.82}
+#fsx{display:none;position:absolute;top:12px;right:12px;z-index:2;align-items:center;gap:8px;opacity:.9}
+#fsx svg{width:20px;height:20px;fill:currentColor}
+.case:fullscreen #fsx{display:inline-flex}
 .bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;color:var(--cream);padding:14px 4px 2px}
 .keys{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px}
 kbd{display:inline-block;min-width:30px;padding:3px 8px;margin-right:4px;border-radius:7px;background:var(--cream);color:#0f4c5c;font:800 14px/1.2 Nunito,system-ui,sans-serif;text-align:center;box-shadow:0 3px 0 #b9ad8f}
@@ -86,13 +92,14 @@ footer a{color:#ffd23f;font-weight:800;text-underline-offset:3px}
 <main>
   <header>
     <div class="brand">
-      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 32 15 9 29 22ZM52 32 49 9 35 22Z" fill="#f07a2a"/><path d="M16 26 17 15 24 22ZM48 26 47 15 40 22Z" fill="#6e2a10"/><ellipse cx="32" cy="38" rx="20" ry="17" fill="#f07a2a"/><path d="M32 55c-8 0-13-4-13-9 5 2 8 1 13-3 5 4 8 5 13 3 0 5-5 9-13 9Z" fill="#fff1d6"/><ellipse cx="24" cy="35" rx="3" ry="3.8" fill="#1a1423"/><ellipse cx="40" cy="35" rx="3" ry="3.8" fill="#1a1423"/><circle cx="25" cy="33.8" r="1" fill="#fff"/><circle cx="41" cy="33.8" r="1" fill="#fff"/><ellipse cx="32" cy="44" rx="3.4" ry="2.4" fill="#2a1a14"/></svg>
-      <div><h1>Petualangan Pipo</h1><p class="tag">Platformer tiga dunia, langsung main di browser</p></div>
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 60c0-14 8-21 22-21s22 7 22 21z" fill="#e8467c"/><circle cx="32" cy="28" r="20" fill="#e8467c"/><path d="M14 22a19 19 0 0 1 12-12" stroke="#ff9cbd" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="31" rx="12.5" ry="14" fill="#b8325f"/><ellipse cx="32" cy="31.5" rx="11" ry="12.5" fill="#f6cfa8"/><ellipse cx="27.5" cy="30" rx="1.8" ry="2.6" fill="#1a1423"/><ellipse cx="36.5" cy="30" rx="1.8" ry="2.6" fill="#1a1423"/><ellipse cx="24.8" cy="35" rx="2.2" ry="1.4" fill="#ff7f9a" opacity=".6"/><ellipse cx="39.2" cy="35" rx="2.2" ry="1.4" fill="#ff7f9a" opacity=".6"/><path d="M28.5 36.5q3.5 3 7 0" stroke="#a0452e" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+      <div><h1>Petualangan Latifah</h1><p class="tag">Platformer tiga dunia, langsung main di browser</p></div>
     </div>
-    <p>Bantu Pipo si rubah melewati tiga dunia. Injak musuh, sundul peti bintang, kumpulkan permata, lalu masuki gerbang matahari di ujung tiap level.</p>
+    <p>Bantu Latifah, gadis pemberani berjilbab, melewati tiga dunia. Injak musuh, sundul peti bintang, kumpulkan permata, lalu masuki gerbang matahari di ujung tiap level.</p>
   </header>
   <div class="case">
-    <div class="screen"><canvas id="game" tabindex="0" aria-label="Layar game Petualangan Pipo"></canvas></div>
+    <button id="fsx" type="button"><svg aria-hidden="true"><use href="#i-exit"/></svg><span>Keluar layar penuh</span></button>
+    <div class="screen"><canvas id="game" tabindex="0" aria-label="Layar game Petualangan Latifah"></canvas></div>
     <div class="pad" id="pad">
       <div>
         <button data-k="L" aria-label="Jalan ke kiri"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M15 4 6 12l9 8z" fill="currentColor"/></svg></button>
@@ -130,16 +137,16 @@ footer a{color:#ffd23f;font-weight:800;text-underline-offset:3px}
 </main>
 <section class="how">
   <div>
-    <h2>Isi dunia Pipo</h2>
-    <p>Pipo punya tiga hati di setiap nyawa dan mulai dengan tiga nyawa. Jatuh ke jurang langsung menghabiskan satu nyawa.</p>
+    <h2>Isi dunia Latifah</h2>
+    <p>Latifah punya tiga hati di setiap nyawa dan mulai dengan tiga nyawa. Jatuh ke jurang langsung menghabiskan satu nyawa.</p>
     <div class="grid">
-      <div class="it"><canvas data-s="pipo"></canvas><div><b>Pipo</b><p>Rubah kecil yang kamu mainkan. Tahan tombol lompat lebih lama untuk melompat lebih tinggi.</p></div></div>
+      <div class="it"><canvas data-s="pipo"></canvas><div><b>Latifah</b><p>Gadis berjilbab yang kamu mainkan. Tahan tombol lompat lebih lama untuk melompat lebih tinggi.</p></div></div>
       <div class="it"><canvas data-s="gem"></canvas><div><b>Permata</b><p>+10 skor. Setiap 100 permata menambah satu nyawa.</p></div></div>
       <div class="it"><canvas data-s="crate"></canvas><div><b>Peti bintang</b><p>Sundul dari bawah. Isinya permata, hati, atau biji matahari.</p></div></div>
       <div class="it"><canvas data-s="brick"></canvas><div><b>Bata</b><p>Sundul dari bawah untuk menghancurkannya, +50 skor.</p></div></div>
-      <div class="it"><canvas data-s="seed"></canvas><div><b>Biji matahari</b><p>Pipo bisa melempar bola api yang memantul dengan tombol X.</p></div></div>
+      <div class="it"><canvas data-s="seed"></canvas><div><b>Biji matahari</b><p>Latifah bisa melempar bola api yang memantul dengan tombol X. Jilbabnya berubah jingga.</p></div></div>
       <div class="it"><canvas data-s="heart"></canvas><div><b>Hati</b><p>Memulihkan satu hati yang hilang.</p></div></div>
-      <div class="it"><canvas data-s="lamp"></canvas><div><b>Lentera</b><p>Titik simpan. Kalau kehilangan nyawa, Pipo mulai lagi dari sini.</p></div></div>
+      <div class="it"><canvas data-s="lamp"></canvas><div><b>Lentera</b><p>Titik simpan. Kalau kehilangan nyawa, Latifah mulai lagi dari sini.</p></div></div>
       <div class="it"><canvas data-s="gate"></canvas><div><b>Gerbang matahari</b><p>Ada di ujung tiap level. Masuki untuk lanjut ke dunia berikutnya.</p></div></div>
       <div class="it"><canvas data-s="slime"></canvas><div><b>Slime</b><p>Lembek dan lambat. Injak dari atas untuk mengalahkannya.</p></div></div>
       <div class="it"><canvas data-s="bee"></canvas><div><b>Lebah</b><p>Terbang mondar-mandir. Injak beruntun tanpa mendarat untuk skor berlipat.</p></div></div>
@@ -148,7 +155,7 @@ footer a{color:#ffd23f;font-weight:800;text-underline-offset:3px}
     </div>
   </div>
 </section>
-<footer><div><span>Petualangan Pipo · game HTML5 Canvas, semua gambar dan suara dibuat dengan kode.</span><a href="https://github.com/ArjunZebua/petualangan-pipo">Kode sumber di GitHub</a></div></footer>
+<footer><div><span>Petualangan Latifah · game HTML5 Canvas, semua gambar dan suara dibuat dengan kode.</span><a href="https://github.com/ArjunZebua/petualangan-pipo">Kode sumber di GitHub</a></div></footer>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -243,31 +250,29 @@ const solid=(x,y)=>SOLID.has(tile(x,y));
 
 /* ---------- sprites ---------- */
 function drawPipo(c,x,y,f,o){
-  const t=o.t,air=o.air,mv=o.mv,lg=mv?Math.sin(o.run)*6:air?3:0,by=mv?-Math.abs(Math.cos(o.run))*2.5:0,fy=air?-5:-4;
+  const t=o.t,air=o.air,mv=o.mv,lg=mv?Math.sin(o.run)*5:air?3:0,by=mv?-Math.abs(Math.cos(o.run))*2.5:0,fy=air?-5:-3;
+  const hj=o.fire?'#ff6b35':'#e8467c',hjD=o.fire?'#cf4f1c':'#b8325f',hjL=o.fire?'#ffa36e':'#ff9cbd';
   c.save();c.translate(x,y);c.scale(f,1);
-  if(!air){el(c,0,0,14,3.5);fl(c,'rgba(0,0,0,.18)')}
-  c.save();c.translate(-8,-14+by);c.rotate(-.35+Math.sin(t*7)*.18+(air?-.5:0));
-  el(c,-10,-2,12,6.5,-.3);fl(c,'#e36a22');el(c,-18,-5,5,4.2,-.3);fl(c,'#fff1d6');c.restore();
-  el(c,-4-lg,fy,6.5,4);fl(c,'#4e2c1a');
-  el(c,0,-15+by,10,10.5);fl(c,'#2e9e6a');
-  c.save();el(c,0,-15+by,10,10.5);c.clip();el(c,6,-9+by,9,9);fl(c,'#1f7a50');c.restore();
-  c.strokeStyle='#73d9a3';c.lineWidth=2;c.beginPath();c.ellipse(0,-15+by,8,8.5,0,Math.PI*1.08,Math.PI*1.5);c.stroke();
-  el(c,5+lg,fy,6.5,4);fl(c,'#5d3620');
-  el(c,4-lg*.6,-14+by,3.6,5,.3);fl(c,'#e36a22');
-  const sc=o.fire?'#ff5a3c':'#ffd23f',w=Math.sin(t*12)*2;
-  poly(c,[-5,-25+by,-17,-28+by+w,-15,-21+by+w*.6,-4,-21+by]);fl(c,sc);
-  el(c,1,-23+by,10,3.8);fl(c,sc);
-  const hy=-34+by;
-  poly(c,[-8,hy-5,-6,hy-19,2,hy-9]);fl(c,'#f07a2a');poly(c,[-5.5,hy-8,-5,hy-15,-.5,hy-9]);fl(c,'#6e2a10');
-  poly(c,[3,hy-9,9,hy-21,13,hy-6]);fl(c,'#f07a2a');poly(c,[5.5,hy-9,9,hy-17,10.5,hy-8]);fl(c,'#6e2a10');
-  el(c,2,hy,12.5,11);fl(c,'#f07a2a');
-  c.save();el(c,2,hy,12.5,11);c.clip();el(c,9,hy+7,11,9);fl(c,'#cf5a17');c.restore();
-  c.strokeStyle='#ffb27a';c.lineWidth=2;c.beginPath();c.ellipse(2,hy,10.5,9,0,Math.PI*1.1,Math.PI*1.55);c.stroke();
-  el(c,9,hy+4,7.5,5.5);fl(c,'#fff1d6');
-  el(c,15.5,hy+1.5,2.6,2.2);fl(c,'#2a1a14');
-  if(o.dead){c.strokeStyle='#1a1423';c.lineWidth=1.8;c.beginPath();c.moveTo(3,hy-4);c.lineTo(8,hy);c.moveTo(8,hy-4);c.lineTo(3,hy);c.stroke()}
-  else{const bl=(t%3.3)<.12?.15:1;el(c,5,hy-2,3.2,4*bl);fl(c,'#fff');if(bl>.5){el(c,6.2,hy-1.6,2.1,2.8);fl(c,'#1a1423');el(c,6.9,hy-2.8,.8,.8);fl(c,'#fff')}}
-  c.save();c.globalAlpha*=.55;el(c,3,hy+5,2.8,1.8);fl(c,'#ff8fa3');c.restore();
+  if(!air){el(c,0,0,13,3.5);fl(c,'rgba(0,0,0,.18)')}
+  const w=Math.sin(t*10)*2.5,hy=-36+by;
+  poly(c,[-6,hy,-17,hy+6+w,-15,hy+14+w*.6,-5,hy+12]);fl(c,hjD);
+  c.fillStyle='#3b3f6b';c.fillRect(-5-lg,fy-7,4,7);c.fillRect(2+lg,fy-7,4,7);
+  el(c,-3-lg,fy,5.5,3.4);fl(c,'#4e2c1a');el(c,4+lg,fy,5.5,3.4);fl(c,'#5d3620');
+  const dr=[-7,-27+by,8,-27+by,12,-8+by*.3,-11,-8+by*.3];
+  poly(c,dr);fl(c,'#2e9e6a');
+  c.save();poly(c,dr);c.clip();poly(c,[3,-27+by,10,-27+by,14,-5,5,-5]);fl(c,'#1f7a50');c.fillStyle='#ffd23f';c.fillRect(-12,-12+by*.3,26,2.5);c.restore();
+  el(c,3-lg*.5,-19+by,3.4,6,.25);fl(c,'#27885b');el(c,4-lg*.6,-13+by,2.6,2.4);fl(c,'#f3c39b');
+  c.beginPath();c.moveTo(-10,hy+2);c.quadraticCurveTo(-12,hy+14,-9,hy+16);c.lineTo(12,hy+16);c.quadraticCurveTo(15,hy+12,13,hy+2);c.closePath();fl(c,hj);
+  el(c,2,hy,12.5,12.5);fl(c,hj);
+  c.save();el(c,2,hy,12.5,12.5);c.clip();el(c,-7,hy+5,10,12);fl(c,hjD);c.restore();
+  c.strokeStyle=hjL;c.lineWidth=2;c.beginPath();c.ellipse(2,hy,10.5,10.5,0,Math.PI*1.1,Math.PI*1.6);c.stroke();
+  el(c,6.5,hy+2,7.8,8.8);fl(c,hjD);
+  el(c,7,hy+2.5,6.6,7.6);fl(c,'#f6cfa8');
+  c.save();el(c,7,hy+2.5,6.6,7.6);c.clip();el(c,12,hy+8,6,6);fl(c,'#ebb68c');c.restore();
+  if(o.dead){c.strokeStyle='#1a1423';c.lineWidth=1.5;c.beginPath();for(const ex of[4.6,10]){c.moveTo(ex-1.8,hy-.5);c.lineTo(ex+1.8,hy+3);c.moveTo(ex+1.8,hy-.5);c.lineTo(ex-1.8,hy+3)}c.stroke()}
+  else{const bl=(t%3.3)<.12?.15:1;for(const ex of[4.6,10]){el(c,ex,hy+1.5,1.6,2.3*bl);fl(c,'#1a1423');if(bl>.5){el(c,ex+.5,hy+.7,.6,.6);fl(c,'#fff')}}
+    c.strokeStyle='#a0452e';c.lineWidth=1.3;c.beginPath();c.arc(7.6,hy+5.2,2.2,Math.PI*.2,Math.PI*.8);c.stroke()}
+  c.save();c.globalAlpha*=.5;el(c,3.6,hy+5.4,1.9,1.2);fl(c,'#ff7f9a');el(c,11.6,hy+5.4,1.9,1.2);fl(c,'#ff7f9a');c.restore();
   c.restore();
 }
 function drawSlime(c,x,y,d,t,sq){
@@ -319,9 +324,9 @@ function drawSeed(c,x,y,r,t){
   c.restore();el(c,x,y,r*.78,r*.78);fl(c,'#ff6b35');el(c,x-r*.22,y-r*.22,r*.36,r*.36);fl(c,'#ffe27a');
 }
 function foxHead(c,x,y,s){
-  poly(c,[x-9*s,y-3*s,x-7*s,y-14*s,x-1*s,y-6*s]);fl(c,'#f07a2a');poly(c,[x+1*s,y-6*s,x+7*s,y-14*s,x+9*s,y-3*s]);fl(c,'#f07a2a');
-  el(c,x,y,10*s,9*s);fl(c,'#f07a2a');el(c,x,y+4*s,6*s,4*s);fl(c,'#fff1d6');
-  el(c,x-4*s,y-1*s,1.6*s,2*s);fl(c,'#1a1423');el(c,x+4*s,y-1*s,1.6*s,2*s);fl(c,'#1a1423');el(c,x,y+2.5*s,1.8*s,1.4*s);fl(c,'#2a1a14');
+  c.beginPath();c.moveTo(x-9*s,y+2*s);c.lineTo(x-10.5*s,y+11*s);c.lineTo(x+10.5*s,y+11*s);c.lineTo(x+9*s,y+2*s);c.closePath();fl(c,'#e8467c');
+  el(c,x,y,10.5*s,10.5*s);fl(c,'#e8467c');el(c,x,y+1.5*s,6.6*s,7.4*s);fl(c,'#b8325f');el(c,x,y+2*s,5.6*s,6.4*s);fl(c,'#f6cfa8');
+  el(c,x-2.2*s,y+1.4*s,1.1*s,1.6*s);fl(c,'#1a1423');el(c,x+2.2*s,y+1.4*s,1.1*s,1.6*s);fl(c,'#1a1423');
 }
 function drawGate(c,X,Y){
   const w=T*2,h=T*3,cx=X+w/2,ay=Y+36,py=Y+h*.6;
@@ -771,7 +776,7 @@ function overlay(){
     const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(8,36,46,.55)');g.addColorStop(.55,'rgba(8,36,46,.12)');g.addColorStop(1,'rgba(8,36,46,.5)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
     const bob=RM?0:Math.sin(clock*2)*4;
     big('Petualangan',84+bob,46);
-    logo('Pipo',166+bob,124);
+    logo('Latifah',166+bob,118);
     ctx.save();ctx.translate(W/2,380);ctx.scale(2.2,2.2);drawPipo(ctx,0,0,1,{t:clock,run:0,air:false,mv:false,fire:false});ctx.restore();
     btnPill(tch?'Ketuk untuk mulai':'Tekan Enter untuk mulai',432);
     if(!tch)keyRow(KEYS,500);
@@ -895,6 +900,7 @@ $('#restart').addEventListener('click',e=>{audioInit();newGame();e.currentTarget
 if(!document.fullscreenEnabled||!caseEl.requestFullscreen)fsBtn.hidden=true;
 fsBtn.addEventListener('click',e=>{e.currentTarget.blur();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else caseEl.requestFullscreen().then(()=>cv.focus({preventScroll:true})).catch(()=>{fsBtn.hidden=true})});
 document.addEventListener('fullscreenchange',syncUi);
+$('#fsx').addEventListener('click',e=>{e.currentTarget.blur();document.exitFullscreen().catch(()=>{})});
 const setTouch=()=>document.body.classList.add('touch');
 if(matchMedia('(pointer: coarse)').matches)setTouch();
 addEventListener('touchstart',setTouch,{once:true,passive:true});
