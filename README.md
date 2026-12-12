@@ -2,7 +2,7 @@
 
 Platformer HTML5 dengan 12 map yang langsung bisa dimainkan di browser, di HP maupun laptop. Bantu Latifah, gadis berjilbab, melompat, menginjak musuh, mengumpulkan kristal biru, dan masuk ke gerbang matahari di ujung tiap map.
 
-**Main sekarang:** https://arjunzebua.github.io/petualang/
+**Main sekarang:** https://latifah-games.vercel.app/ (cadangan: https://arjunzebua.github.io/petualang/)
 
 ## Kontrol
 
