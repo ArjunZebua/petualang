@@ -50,6 +50,8 @@ header>p{margin:0;max-width:52ch;font-size:17px}
 #fsx span,#bkx span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #fsx svg,#bkx svg{width:20px;height:20px;fill:currentColor}
 .case:fullscreen #fsx,.case.full #fsx,.case:fullscreen #bkx,.case.full #bkx{display:inline-flex}
+.app #fsx{display:none!important}
+.app body{background:#050d12}
 body.lock{overflow:hidden}
 .diff{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;padding:16px 4px 2px;color:var(--cream)}
 .diff>span{font:400 20px/1 'Lilita One',Nunito,system-ui,sans-serif;margin-right:4px}
@@ -183,9 +185,10 @@ footer a{color:#ffd23f;font-weight:800;text-underline-offset:3px}
     <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 60c0-14 8-21 22-21s22 7 22 21z" fill="#e8467c"/><circle cx="32" cy="28" r="20" fill="#e8467c"/><path d="M14 22a19 19 0 0 1 12-12" stroke="#ff9cbd" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="31" rx="12.5" ry="14" fill="#b8325f"/><ellipse cx="32" cy="31.5" rx="11" ry="12.5" fill="#f6cfa8"/><ellipse cx="27.5" cy="30" rx="1.8" ry="2.6" fill="#1a1423"/><ellipse cx="36.5" cy="30" rx="1.8" ry="2.6" fill="#1a1423"/><ellipse cx="24.8" cy="35" rx="2.2" ry="1.4" fill="#ff7f9a" opacity=".6"/><ellipse cx="39.2" cy="35" rx="2.2" ry="1.4" fill="#ff7f9a" opacity=".6"/><path d="M28.5 36.5q3.5 3 7 0" stroke="#a0452e" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
     <div>
       <h2>Unduh game</h2>
-      <p>Pasang Petualangan Latifah di HP atau laptop seperti aplikasi. Setelah dipasang, ikonnya muncul di layar utama dan game tetap bisa dimainkan tanpa internet.</p>
+      <p>Pasang Petualangan Latifah di HP atau laptop seperti aplikasi, atau unduh APK untuk Android. Setelah dipasang, ikonnya muncul di layar utama dan game tetap bisa dimainkan tanpa internet.</p>
       <div class="btns">
         <button id="inst" type="button"><svg aria-hidden="true"><use href="#i-dl"/></svg><span>Pasang aplikasi</span></button>
+        <a class="btn" id="dlapk" href="petualangan-latifah.apk" download="petualangan-latifah.apk"><svg aria-hidden="true"><use href="#i-dl"/></svg><span>Unduh APK Android</span></a>
         <a class="btn" id="dlfile" href="index.html" download="petualangan-latifah.html"><svg aria-hidden="true"><use href="#i-file"/></svg><span>Unduh file game</span></a>
       </div>
       <p id="dlhelp" hidden></p>
@@ -236,7 +239,7 @@ footer a{color:#ffd23f;font-weight:800;text-underline-offset:3px}
 const $=s=>document.querySelector(s);
 const cv=$('#game');let ctx=cv.getContext('2d');
 const H=540,T=36,ROWS=15,G=2300,DT=1/120,TAU=Math.PI*2;
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,APP=/[?&]app=1/.test(location.search);
 let S=1,OX=0,OY=0,W=960,clock=0;
 function fit(){
   const r=cv.getBoundingClientRect();if(!r.width||!r.height)return;
@@ -244,7 +247,7 @@ function fit(){
   cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);
   W=Math.round(Math.min(1440,Math.max(720,H*r.width/r.height)));
   S=Math.min(cv.width/W,cv.height/H);OX=(cv.width-W*S)/2;OY=(cv.height-H*S)/2;
-  const fx=document.getElementById('fsx');if(fx){fx.style.top=Math.round(OY/d>70?12:(OY+66*S)/d)+'px';fx.style.right=Math.round(OX/d+12)+'px';const bx=document.getElementById('bkx');if(bx){bx.style.top=fx.style.top;bx.style.right=Math.round(OX/d+66)+'px'}}
+  const fx=document.getElementById('fsx');if(fx){fx.style.top=Math.round(OY/d>70?12:(OY+66*S)/d)+'px';fx.style.right=Math.round(OX/d+12)+'px';const bx=document.getElementById('bkx');if(bx){bx.style.top=fx.style.top;bx.style.right=Math.round(OX/d+(APP?12:66))+'px'}}
 }
 const ro=new ResizeObserver(fit);
 ro.observe(cv);
@@ -1368,6 +1371,8 @@ function release(k){held[k]=false}
 function releaseAll(){for(const k in held)held[k]=false;for(const b of document.querySelectorAll('.pad .on'))b.classList.remove('on')}
 function togglePause(){if(st==='play'){st='pause';releaseAll()}else if(st==='pause')st='play';syncUi()}
 function goBack(){releaseAll();if(st==='select'){st='title';return}if(st!=='title')openSelect()}
+window.__appBack=()=>{if(st==='title')return false;goBack();syncUi();return true};
+window.__appPause=()=>{if(st==='play'){st='pause';releaseAll();syncUi()}};
 function toggleMute(){muted=!muted;try{localStorage.setItem('pipo-mute',muted?'1':'0')}catch(e){}syncUi()}
 function confirmScreens(){
   if(st==='title'||st==='over'||st==='win'){openSelect();return true}
@@ -1397,7 +1402,7 @@ addEventListener('keydown',e=>{
     const dn={Digit1:0,Digit2:1,Digit3:2}[e.code];if(dn!==undefined){setDiff(dn);return}
     if(e.code==='Escape'){st='title';return}
   }
-  if(e.code==='Escape'&&caseEl.classList.contains('full')){setFake(false);return}
+  if(e.code==='Escape'&&caseEl.classList.contains('full')&&!APP){setFake(false);return}
   if(e.code==='KeyP'||e.code==='Escape'){if(!e.repeat)togglePause();return}
   if(e.repeat)return;
   if((e.code==='Enter'||k==='J')&&confirmScreens())return;
@@ -1497,6 +1502,7 @@ function frame(now){
 window.claude?.hot?.snapshot?.(()=>({lvl,score,gems,lives,hp,fire,best,mid:!['title','over','win'].includes(st)}));
 function start(d){
   d=d||{};
+  if(APP){document.documentElement.classList.add('app');setFake(true)}
   try{thumbs()}catch(e){}
   try{buildGallery()}catch(e){}
   if(typeof d.best==='number'&&d.best>best)best=d.best;

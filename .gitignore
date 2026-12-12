@@ -1,2 +1,6 @@
 .vercel
 .env*
+android/build/
+android/latifah-release.jks
+android/keystore.properties
+*.jks

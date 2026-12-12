@@ -7,6 +7,7 @@ Platformer HTML5 dengan 30 map di 7 dunia yang langsung bisa dimainkan di browse
 ## Unduh dan pasang
 
 - **Pasang sebagai aplikasi:** buka situsnya, gulir ke bagian **Unduh game**, lalu tekan **Pasang aplikasi**. Di iPhone: buka di Safari, ketuk Bagikan, lalu pilih *Tambah ke Layar Utama*. Setelah dipasang, game bisa dimainkan tanpa internet.
+- **APK Android:** tombol **Unduh APK Android** mengunduh `petualangan-latifah.apk` (sekitar 150 KB). Buka filenya di HP Android, izinkan pemasangan dari sumber ini jika diminta, lalu pasang. Game ada di dalam APK, jadi bisa dimainkan tanpa internet. APK dirakit dengan `python android/build.py` (butuh JDK 17 dan Android SDK).
 - **Unduh file game:** tombol **Unduh file game** menyimpan satu file HTML yang bisa dibuka langsung di browser kapan saja.
 
 ## Kontrol
