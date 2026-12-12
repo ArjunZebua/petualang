@@ -10,7 +10,7 @@ Platformer HTML5 dengan 12 map yang langsung bisa dimainkan di browser, di HP ma
 | --- | --- |
 | ← → atau A D | Jalan |
 | Spasi, ↑ atau W | Lompat (tahan untuk lompat lebih tinggi) |
-| X | Lempar bola api (setelah dapat biji matahari) |
+| X | Lempar bola api (biji matahari membuatnya bisa 3 sekaligus) |
 | Enter | Mulai, pilih map |
 | ← → ↑ ↓ (di layar pilih map) | Pindah map |
 | P atau Esc | Jeda |

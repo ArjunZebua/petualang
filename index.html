@@ -150,7 +150,7 @@ footer a{color:#ffd23f;font-weight:800;text-underline-offset:3px}
       <div class="it"><canvas data-s="gem"></canvas><div><b>Kristal biru</b><p>+10 skor. Setiap 100 kristal menambah satu nyawa.</p></div></div>
       <div class="it"><canvas data-s="crate"></canvas><div><b>Peti bintang</b><p>Sundul dari bawah. Isinya kristal, hati, atau biji matahari.</p></div></div>
       <div class="it"><canvas data-s="brick"></canvas><div><b>Bata</b><p>Sundul dari bawah untuk menghancurkannya, +50 skor.</p></div></div>
-      <div class="it"><canvas data-s="seed"></canvas><div><b>Biji matahari</b><p>Latifah bisa melempar bola api yang memantul dengan tombol X. Jilbabnya berubah jingga.</p></div></div>
+      <div class="it"><canvas data-s="seed"></canvas><div><b>Biji matahari</b><p>Bola api (tombol X atau Api) selalu bisa dipakai, satu per satu. Dengan biji matahari, Latifah bisa melempar tiga sekaligus dan jilbabnya berubah jingga.</p></div></div>
       <div class="it"><canvas data-s="heart"></canvas><div><b>Hati</b><p>Memulihkan satu hati yang hilang.</p></div></div>
       <div class="it"><canvas data-s="lamp"></canvas><div><b>Lentera</b><p>Titik simpan. Kalau kehilangan nyawa, Latifah mulai lagi dari sini.</p></div></div>
       <div class="it"><canvas data-s="gate"></canvas><div><b>Gerbang matahari</b><p>Ada di ujung tiap level. Masuki untuk lanjut ke map berikutnya.</p></div></div>
@@ -722,7 +722,7 @@ function step(dt){
   for(let ty=y0;ty<=y1;ty++)for(let tx=x0;tx<=x1;tx++)if(tile(tx,ty)==='^'&&ov(p,{x:tx*T+5,y:ty*T+T*.55,w:T-10,h:T*.45}))hurt(tx*T+T/2);
   if(p.y>H+40){die(true);return}
   fireCd-=dt;
-  if(fireQ){fireQ=false;if(fire&&fireCd<=0&&shots.length<2){shots.push({x:p.x+p.w/2-7+p.face*16,y:p.y+14,w:14,h:14,vx:p.face*440,vy:100,life:1.8});fireCd=.2;sfx('shoot')}}
+  if(fireQ){fireQ=false;if(fireCd<=0&&shots.length<(fire?3:1)){shots.push({x:p.x+p.w/2-7+p.face*16,y:p.y+14,w:14,h:14,vx:p.face*440,vy:100,life:1.8});fireCd=fire?.18:.4;sfx('shoot')}}
   for(const s of shots){
     s.life-=dt;s.vy=Math.min(s.vy+1800*dt,700);
     if(moveX(s,s.vx*dt))s.life=0;
