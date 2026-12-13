@@ -32,7 +32,7 @@ Di HP dan tablet, seluruh layar jadi area kontrol: separuh kiri untuk jalan (ges
 
 - **45 map panjang di 10 dunia:** Padang, Hutan, Gurun, Gua, Salju, Langit, Gunung Api, Laut, Luar Angkasa (gravitasi ringan), dan Ragnarok. Makin ke belakang makin panjang dan sulit
 - **8 gaya baju Latifah:** termasuk jilbab panjang dan baju bercahaya
-- **Animasi pembuka** saat game dibuka
+- **Animasi pembuka 7 detik** dengan lagu sendiri: Latifah mengejar kristal jatuh melewati lima dunia (ketuk untuk melewati)
 - **Pilih map dari gambar:** klik gambar map di halaman, atau pilih di layar game per dunia
 - **Monster berbeda tiap dunia:** slime, katak, bunga peluru, jamur jalan, lebah, burung, kelelawar, pinguin, landak, kalajengking, bola magma, kepiting, ubur-ubur, ikan loncat, piring terbang, dan serigala es
 - **Medan bertingkat:** platform atas, terowongan, benteng batu, tiang di atas jurang, gua beratap batu, dan lava
